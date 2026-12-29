@@ -8,7 +8,7 @@ Term project for the B.Sc. (Honours) in Data Science and Artificial Intelligence
 
 **Interactive dashboard:** https://arshi03.github.io/hinglish-emotion/
 
-| **[Read the step-by-step calculations](report/Appendix_Calculations.pdf)**
+**[Read the step-by-step calculations]** (report/Appendix_Calculations.pdf)
 
 ## The question
 

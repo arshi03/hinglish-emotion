@@ -1,10 +1,13 @@
 # Is it the language, or just a few words?
 
 **Hindi, English and emotion in Hinglish tweets**
-Term project, Trimester 8, B.Sc. (Honours) Data Science and Artificial Intelligence, IIT Guwahati
-Arshiya Dutta (23035010681)
+Term project for the B.Sc. (Honours) in Data Science and Artificial Intelligence, Indian Institute of Technology Guwahati.
 
-**[Open the interactive dashboard](https://arshi03.github.io/hinglish-emotion)** | **[Read the step-by-step calculations](report/Appendix_Calculations.pdf)**
+**Author:** Arshiya Dutta (Roll Number: 23035010681)
+
+**Interactive dashboard:** https://arshi03.github.io/hinglish-emotion/
+
+| **[Read the step-by-step calculations](report/Appendix_Calculations.pdf)**
 
 ## The question
 

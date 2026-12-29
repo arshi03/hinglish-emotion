@@ -1,0 +1,4 @@
+label,tweets,mean,median,sd,words
+negative,5659,77.75,85.71,24.55,16.57
+neutral,7010,62.68,73.33,31.95,15.58
+positive,6170,48.74,47.62,33.61,15.51

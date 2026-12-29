@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hindi, English and emotion in Hinglish tweets</title>
+<style>
+:root{--ink:#1d2329;--soft:#5b6570;--line:#d9dee3;--bg:#fff;--panel:#f5f7f9;--neg:#b8492a;--neu:#6f757b;--pos:#2468a8;--focus:#1d2329}
+@media(prefers-color-scheme:dark){:root{--ink:#e9edf0;--soft:#a5afb8;--line:#39424b;--bg:#14181c;--panel:#1d2329;--neg:#ea8463;--neu:#a4abb2;--pos:#74afe6;--focus:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:940px;margin:auto;padding:36px 20px 60px}h1{font-size:clamp(26px,4.4vw,38px);line-height:1.15;margin:0 0 10px;max-width:22ch;text-wrap:balance}
+h2{font-size:22px;margin:0 0 6px}p{max-width:66ch;margin:0 0 14px}.soft{color:var(--soft)}section{border-top:1px solid var(--line);padding:28px 0 12px}
+button,input,textarea,select{font:15px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px;padding:8px 12px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}.lab{font:14px system-ui,sans-serif;color:var(--soft);margin-right:4px}
+.big{display:flex;flex-wrap:wrap;gap:12px 48px;margin:16px 0}.big b{display:block;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}.big span{font:14px system-ui,sans-serif;color:var(--soft)}
+.bar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 58px;gap:10px;align-items:center;font:14px system-ui,sans-serif;margin:7px 0}
+.track{height:22px;background:var(--panel);position:relative}.fill{height:100%;transition:width .3s}.num{font-variant-numeric:tabular-nums;text-align:right}
+svg{width:100%;height:auto;display:block}svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}.scroll{overflow-x:auto}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:76px}.chip{display:inline-block;padding:3px 8px;margin:3px;border:1.5px solid;border-radius:5px;font:14px system-ui,sans-serif}
+.H{border-color:var(--neg);color:var(--neg)}.E{border-color:var(--pos);color:var(--pos);border-style:dashed}.X{border-color:var(--line);color:var(--soft)}
+#say{background:var(--panel);padding:12px 14px;max-width:none}@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+@media(max-width:560px){.bar{grid-template-columns:104px 1fr 48px}}
+</style></head><body><main>
+<h1>Is it the language, or just a few words?</h1>
+<p>Hinglish tweets use more Hindi when they are negative. This page lets you test whether a few common words create that pattern.</p>
+<p class="soft">Arshiya Dutta, B.Sc. (Honours) Data Science and Artificial Intelligence, IIT Guwahati</p>
+<div class="big" id="kpi"></div>
+
+<section><h2>Remove the emotional words</h2>
+<p>The gap is the average Hindi share of negative tweets minus that of positive tweets. Choose a test and how many words to remove. If the words created the pattern, the gap would fall to zero.</p>
+<div class="row" id="mode"><span class="lab">Test</span></div><div class="row" id="steps"><span class="lab">Words removed</span></div>
+<div id="gapbars"></div><p id="say" aria-live="polite"></p></section>
+
+<section><h2>How Hindi is a typical tweet?</h2>
+<p>Each bar is the percentage of tweets in that group. The dashed line is the group average.</p>
+<div class="row" id="grp"><span class="lab">Emotion</span></div><div id="hist"></div></section>
+
+<section><h2>Look up a word</h2>
+<p>See how often a word appears in negative and positive tweets (training tweets, words found in at least 10 of them). Abusive words are masked.</p>
+<div class="row"><label class="lab" for="q">Search</label><input id="q" placeholder="e.g. love, nahi, yaar" autocomplete="off">
+<label class="lab" for="lg">Language</label><select id="lg"><option value="">Both</option><option value="H">Hindi</option><option value="E">English</option></select>
+<label class="lab" for="kd">Show</label><select id="kd"><option value="0">Meaning words</option><option value="1">Grammar words</option><option value="">All</option></select></div>
+<div class="scroll"><table><thead><tr><th>Word</th><th>Language</th><th class="n">In negative tweets</th><th class="n">In positive tweets</th><th class="n">Difference</th></tr></thead><tbody id="tb"></tbody></table></div><p class="soft" id="cnt"></p></section>
+
+<section><h2>Try your own sentence</h2>
+<p>Type a Hinglish sentence to see its Hindi share. Words that are rare in the dataset are left out, so treat this as a demonstration.</p>
+<label class="lab" for="tx">Sentence</label><textarea id="tx">Happy birthday bhai, aap ho the best!</textarea><p id="chips"></p><p id="res" aria-live="polite"></p></section>
+
+<section><h2>Fool the small model</h2>
+<p>This model sees one thing only: how Hindi a tweet is. Move the slider to see its answer.</p>
+<div class="row"><label class="lab" for="sl">Hindi share</label><input id="sl" type="range" min="0" max="100" value="80" style="flex:1;min-width:180px;padding:0"><output id="so" class="num" style="min-width:48px"></output></div><p id="sr" aria-live="polite"></p>
+<p>Now compare it with a model that sees the 100 emotional words, and one that sees both.</p><h3 style="font-size:16px;margin:16px 0 4px">Correct answers</h3><div id="ma"></div><h3 style="font-size:16px;margin:16px 0 4px">Mostly Hindi positive tweets misread as negative</h3><div id="mb"></div></section>
+<section><h2>Does the topic matter?</h2><p>Gap in percentage points for different groups of held-out tweets. It is much smaller in political tweets.</p><div id="chk"></div></section>
+<section><h2>Three Hindi words for “you”</h2><p>Percentage of tweets using each form.</p><div id="you"></div></section>
+<section><p class="soft">Data: SentiMix Hinglish, SemEval-2020 Task 9 (Patwa et al., 2020), <a href="https://doi.org/10.5281/zenodo.3974927" style="color:inherit">doi.org/10.5281/zenodo.3974927</a>, CC BY 4.0. The results show a link between language and emotion, not a cause.</p></section>
+</main><script>
+const D=/*DATA*/null;const $=i=>document.getElementById(i),f=(x,n=1)=>x.toFixed(n),C={negative:'var(--neg)',neutral:'var(--neu)',positive:'var(--pos)'},cap=s=>s[0].toUpperCase()+s.slice(1);
+$('kpi').innerHTML=[[f(D.mean.negative,0)+'%','Hindi in negative tweets'],[f(D.mean.positive,0)+'%','Hindi in positive tweets'],[D.counts.used.toLocaleString('en-US'),'tweets studied']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+function btns(id,opts,cur,cb){opts.forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>{[...$(id).querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));cb(v)};$(id).append(b)})}
+const bar=(l,v,max,col,t)=>`<div class="bar"><div>${l}</div><div class="track"><div class="fill" style="width:${100*v/max}%;background:${col}"></div></div><div class="num">${t}</div></div>`;
+let mode='words',n=100;
+function gap(){const b=D.curve[0].words_gap,G=D.grammar.gap;let h=bar('Nothing removed',b,42,'var(--neu)',f(b));
+ if(mode==='grammar'){h+=bar('Grammar words only',G,42,'var(--pos)',f(G));$('say').textContent=`Words such as “hai” and “the” carry no emotion, yet the gap in them is ${f(G)} points. The sentence itself is built in a different language.`;$('steps').hidden=true;$('steps').style.display='none'}
+ else{$('steps').style.display='';const r=D.curve.find(x=>x.n===n),v=r[mode+'_gap'];h+=bar(n?`After removing ${n}`:'After removing 0',v,42,'var(--pos)',f(v));if(n)h+=bar('Same, random words',r['rand_'+mode+'_gap'],42,'var(--line)',f(r['rand_'+mode+'_gap']));
+ $('say').textContent=n?`${f(100*v/b,0)}% of the gap is still there (95% interval ${f(r[mode+'_low'])} to ${f(r[mode+'_high'])}). ${mode==='words'?`The deleted words were ${f(r.words_deleted_pct,0)}% of all words.`:`This test dropped ${f(r.tweets_deleted_pct,0)}% of the tweets.`}`:'Choose a number above to remove words.'}
+ $('gapbars').innerHTML=h}
+btns('mode',[['words','Delete the words'],['tweets','Drop whole tweets'],['grammar','Grammar words only']],mode,v=>{mode=v;gap()});btns('steps',D.curve.map(r=>[r.n,String(r.n)]),n,v=>{n=v;gap()});gap();
+function hist(g){const v=D.hist[g],W=Math.max(320,Math.min(700,$('hist').clientWidth)),H=250,L=44,B=40,x=i=>L+i*(W-L-10)/10,y=p=>H-B-p*(H-B-22)/42,m=D.mean[g],mx=L+m/100*(W-L-10);
+ $('hist').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hindi share of ${g} tweets, average ${m} percent">`+[0,20,40].map(t=>`<line x1="${L}" x2="${W-10}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end">${t}%</text>`).join('')+v.map((p,i)=>`<rect x="${x(i)+2}" y="${y(p)}" width="${x(1)-x(0)-4}" height="${y(0)-y(p)}" fill="${C[g]}"><title>${i*10} to ${i*10+10}% Hindi: ${f(p)}% of tweets</title></rect>`).join('')+[0,20,40,60,80,100].map(t=>`<text x="${L+t/100*(W-L-10)}" y="${H-B+18}" text-anchor="${t===100?'end':'middle'}">${t}%</text>`).join('')+`<text x="${(W+L)/2}" y="${H-4}" text-anchor="middle">Hindi share of the tweet</text><line x1="${mx}" x2="${mx}" y1="8" y2="${y(0)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><text x="${mx+(m>60?-8:8)}" y="17" text-anchor="${m>60?'end':'start'}">average ${f(m,0)}%</text></svg>`}
+let hg='negative';addEventListener('resize',()=>hist(hg));btns('grp',['negative','neutral','positive'].map(g=>[g,cap(g)]),'negative',v=>{hg=v;hist(v)});hist(hg);
+function look(){const q=$('q').value.trim().toLowerCase(),l=$('lg').value,k=$('kd').value;const r=D.words.filter(w=>(!l||w[1]===l)&&(q?w[0].startsWith(q):(k===''||w[5]===+k)));if(q)r.sort((a,b)=>(b[0]===q)-(a[0]===q));
+ $('tb').innerHTML=r.slice(0,12).map(w=>{const d=w[3]-w[2];return `<tr><td>${w[0]}</td><td>${w[1]==='H'?'Hindi':'English'}</td><td class="n">${f(w[2])}%</td><td class="n">${f(w[3])}%</td><td class="n" style="color:${d>0?'var(--pos)':'var(--neg)'}">${d>0?'+':'−'}${f(Math.abs(d))} ${d>0?'positive':'negative'}</td></tr>`}).join('');
+ $('cnt').textContent=r.length?`Showing ${Math.min(12,r.length)} of ${r.length} words, strongest first.`:'No common word starts with that. Try another spelling.'}
+['q','lg','kd'].forEach(i=>$(i).oninput=look);look();
+const LX=new Map(D.words.map(w=>[w[0],w[1]]));
+function tryit(){const t=($('tx').value.toLowerCase().replace(/[@#]\S+|https?:\S+/g,' ').match(/[a-z']+/g)||[]);let h=0,e=0;$('chips').innerHTML=t.map(w=>{const g=LX.get(w);if(g==='H')h++;if(g==='E')e++;return `<span class="chip ${g||'X'}">${w} <small>${g==='H'?'Hindi':g==='E'?'English':'left out'}</small></span>`}).join('');
+ $('res').textContent=h+e?`Hindi share: ${h} ÷ ${h+e} × 100 = ${f(100*h/(h+e))}%`:'No known words yet. Type a longer sentence.'}
+$('tx').oninput=tryit;tryit();
+const M=D.model.models,MA=M['A. Hindi share only'];function sl(){const x=+$('sl').value,p=100/(1+Math.exp(-(MA.intercept+MA.share_weight*x/100)));$('so').textContent=x+'%';$('sr').innerHTML=`Chance of being negative: <b>${f(p,0)}%</b>. The model answers <b>${p>50?'negative':'positive'}</b>, even though it has not read a single word.`}$('sl').oninput=sl;sl();
+$('ma').innerHTML=bar('Always one answer',D.model.guess,100,'var(--neu)',f(D.model.guess)+'%')+Object.entries(M).map(([k,r])=>bar(k,r.accuracy,100,'var(--pos)',f(r.accuracy)+'%')).join('');
+$('mb').innerHTML=Object.entries(M).map(([k,r])=>bar(k,r.hindi_pos_wrong_pct,100,'var(--neg)',f(r.hindi_pos_wrong_pct)+'%')).join('');
+$('chk').innerHTML=['Main result','Original tags, no correction','Only tweets mixing both languages','Tweets about politics','Tweets not about politics'].map(k=>bar(k,D.checks[k].gap,42,k==='Tweets about politics'?'var(--neg)':'var(--neu)',f(D.checks[k].gap))).join('');
+$('you').innerHTML=Object.entries(D.you).map(([k,v])=>`<h3 style="font-size:16px;margin:16px 0 4px">${k}</h3>`+bar('Negative tweets',v.negative,16,C.negative,f(v.negative)+'%')+bar('Positive tweets',v.positive,16,C.positive,f(v.positive)+'%')).join('');
+</script></body></html>

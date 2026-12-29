@@ -1,0 +1,13 @@
+# Hindi words that the automatic tagger mostly marked as English
+apny
+bc
+chutia
+guru
+kch
+krny
+kry
+ly
+pehly
+py
+rahy
+thy

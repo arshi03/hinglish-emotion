@@ -1,0 +1,4 @@
+,accuracy,neg_right,neg_wrong,pos_right,pos_wrong,hindi_pos_n,hindi_pos_wrong,hindi_pos_wrong_pct,english_pos_n,english_pos_wrong,english_pos_wrong_pct,intercept,share_weight
+A. Hindi share only,72.65,1307.0,370.0,1219.0,581.0,860.0,581.0,67.56,940.0,0.0,0.0,-2.07,3.04
+B. 100 emotional words,83.0,1492.0,185.0,1394.0,406.0,860.0,299.0,34.77,940.0,107.0,11.38,0.17,
+C. Both together,84.07,1442.0,235.0,1481.0,319.0,860.0,304.0,35.35,940.0,15.0,1.6,-0.72,1.4

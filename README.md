@@ -8,8 +8,6 @@ Term project for the B.Sc. (Honours) in Data Science and Artificial Intelligence
 
 **Interactive dashboard:** https://arshi03.github.io/hinglish-emotion/
 
-**Read the step-by-step calculations:** https://github.com/arshi03/hinglish-emotion/blob/main/report/Appendix_Calculations.pdf
-
 ## The question
 
 Hinglish speakers are known to use more Hindi when they are negative. Does that run through the whole tweet, or is it created by a few common words such as "happy birthday" and Hindi insults?
@@ -64,6 +62,8 @@ SentiMix Hinglish, from SemEval-2020 Task 9, by Patwa et al. (2020), licensed un
 The original tweets are not copied here. The language tags were corrected for this project, as described in the report.
 
 > P. Patwa et al., "SemEval-2020 Task 9: Overview of Sentiment Analysis of Code-Mixed Tweets", Proc. SemEval, 2020, pp. 774-790.
+
+**Read the step-by-step calculations:** https://github.com/arshi03/hinglish-emotion/blob/main/report/Appendix_Calculations.pdf
 
 ## Run it again (optional)
 
